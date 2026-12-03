@@ -1,6 +1,6 @@
 # BrandFlow AI — Generated Sample Outputs (boAt)
 
-Generated at: `2026-12-03T03:38:59.173188+00:00`
+Generated at: `2026-12-03T04:58:34.696955+00:00`
 
 ## boAt Nirvana Ion ANC (`BOAT-NIRV-ION-ANC`)
 - **Approval Status:** `PENDING_APPROVAL`
@@ -75,5 +75,50 @@ Grab them now for just **₹2499** (MRP: ₹9990)!
 1. [PAIN_POINT] Say goodbye to battery anxiety! — 42 hours of playback means you can keep vibing without interruptions.
 2. [SPEC_VALUE_FLEX] Game on with low latency! — Enjoy ultra-responsive audio with BEAST Mode for just ₹1299.
 3. [LIFESTYLE_VIBE] Your perfect gym buddy! — Sweat it out with IPX4 resistance and motivating beats. Let's go!
+
+---
+
+## boAt Rockerz 450 Pro (`BOAT-RCKZ-450PRO`)
+- **Approval Status:** `PENDING_APPROVAL`
+- **Guardrail Score:** `9/10` | **Passed:** `TRUE` | **Revisions:** `0`
+- **Model:** `openai/gpt-4o-mini`
+
+### Instagram Post
+🎧 Ready to rock? The boAt Rockerz 450 Pro delivers a whopping 70 hours of playback! ⚡ Just 10 mins of charging gives you 10 hours! 🙌 With 40mm drivers and dual connectivity, these headphones are perfect for your commute, gym, or gaming sessions. Don’t miss out on this epic deal! 🔥
+
+Grab yours for just ₹1799!  
+#boAt #boAtheads #WirelessHeadphones #Audio #Music #Gaming #Lifestyle
+
+**Hashtags:** #boAt #boAtheads #WirelessHeadphones #Audio #Music #Gaming #Lifestyle
+
+**Visual Concept:** A young person wearing boAt Rockerz 450 Pro headphones, in a dynamic city setting. Matte black and boAt red accents, highlighting the headphones with energy and excitement. Focus on vibrant urban life, showing the headphones in use during a commute or workout.
+
+**Image Prompt:** `A lively urban scene featuring a young Indian person wearing boAt Rockerz 450 Pro headphones, surrounded by city life. Use a matte black and boAt red color palette, capturing energy and excitement, with headphones prominently displayed.`
+
+### Promotional Email
+- **Subject:** Grab the boAt Rockerz 450 Pro for Just ₹1799!
+- **Preview:** Unmatched 70-hour playback and rapid charging await you!
+- **CTA:** `Shop Now`
+
+Hey boAtheads!  
+Get ready to rock your sound journey with the **boAt Rockerz 450 Pro**. These on-ear wireless headphones are your ultimate audio companion, packed with features that deliver unbeatable value:
+
+- **40mm moving coil drivers** for rich sound  
+- **Up to 70 hours playback** at 60% volume  
+- **ASAP Charge**: 10 min = 10 hours playback  
+- **Dual Connectivity**: Bluetooth v5.0 & AUX  
+- **Foldable & adjustable earcups** for on-the-go convenience  
+- **Built-in mic** for hands-free calls
+
+All this for just **₹1799**! Don’t miss out, plug into nirvana now!  
+[Shop Now]  
+
+Cheers,  
+The boAt Team
+
+### Paid Ad Hooks
+1. [PAIN_POINT] No more battery anxiety! — 70 hours of playback keeps the party going, no interruptions!
+2. [SPEC_VALUE_FLEX] Epic specs at an epic price! — Get 40mm drivers and 10-hour playback with just 10 mins of charge. Just ₹1799!
+3. [LIFESTYLE_VIBE] Your audio sidekick! — Perfect for gym, gaming, or chilling. Rock your life with boAt!
 
 ---

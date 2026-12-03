@@ -44,5 +44,28 @@
     "ad_hook_3": "[LIFESTYLE_VIBE] Your perfect gym buddy! — Sweat it out with IPX4 resistance and motivating beats. Let's go!",
     "model_used": "openai/gpt-4o-mini",
     "generated_at": "2026-12-03T03:38:55.954543+00:00"
+  },
+  {
+    "run_id": "run-20261203-044544-2269e0",
+    "sku": "BOAT-RCKZ-450PRO",
+    "product_name": "boAt Rockerz 450 Pro",
+    "approval_status": "PENDING_APPROVAL",
+    "reviewer_notes": "",
+    "guardrail_score": 9,
+    "guardrail_passed": "TRUE",
+    "revision_count": 0,
+    "ig_caption": "🎧 Ready to rock? The boAt Rockerz 450 Pro delivers a whopping 70 hours of playback! ⚡ Just 10 mins of charging gives you 10 hours! 🙌 With 40mm drivers and dual connectivity, these headphones are perfect for your commute, gym, or gaming sessions. Don’t miss out on this epic deal! 🔥\n\nGrab yours for just ₹1799!  \n#boAt #boAtheads #WirelessHeadphones #Audio #Music #Gaming #Lifestyle",
+    "ig_hashtags": "#boAt #boAtheads #WirelessHeadphones #Audio #Music #Gaming #Lifestyle",
+    "ig_visual_concept": "A young person wearing boAt Rockerz 450 Pro headphones, in a dynamic city setting. Matte black and boAt red accents, highlighting the headphones with energy and excitement. Focus on vibrant urban life, showing the headphones in use during a commute or workout.",
+    "ig_image_prompt": "A lively urban scene featuring a young Indian person wearing boAt Rockerz 450 Pro headphones, surrounded by city life. Use a matte black and boAt red color palette, capturing energy and excitement, with headphones prominently displayed.",
+    "email_subject": "Grab the boAt Rockerz 450 Pro for Just ₹1799!",
+    "email_preview": "Unmatched 70-hour playback and rapid charging await you!",
+    "email_body": "Hey boAtheads!  \nGet ready to rock your sound journey with the **boAt Rockerz 450 Pro**. These on-ear wireless headphones are your ultimate audio companion, packed with features that deliver unbeatable value:\n\n- **40mm moving coil drivers** for rich sound  \n- **Up to 70 hours playback** at 60% volume  \n- **ASAP Charge**: 10 min = 10 hours playback  \n- **Dual Connectivity**: Bluetooth v5.0 & AUX  \n- **Foldable & adjustable earcups** for on-the-go convenience  \n- **Built-in mic** for hands-free calls\n\nAll this for just **₹1799**! Don’t miss out, plug into nirvana now!  \n[Shop Now]  \n\nCheers,  \nThe boAt Team",
+    "email_cta": "Shop Now",
+    "ad_hook_1": "[PAIN_POINT] No more battery anxiety! — 70 hours of playback keeps the party going, no interruptions!",
+    "ad_hook_2": "[SPEC_VALUE_FLEX] Epic specs at an epic price! — Get 40mm drivers and 10-hour playback with just 10 mins of charge. Just ₹1799!",
+    "ad_hook_3": "[LIFESTYLE_VIBE] Your audio sidekick! — Perfect for gym, gaming, or chilling. Rock your life with boAt!",
+    "model_used": "openai/gpt-4o-mini",
+    "generated_at": "2026-12-03T04:45:57.996978+00:00"
   }
 ]

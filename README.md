@@ -1,8 +1,40 @@
 # BrandFlow AI — Automated E-Commerce Content Pipeline (boAt)
 
-An end-to-end, brand-safe content automation pipeline built for **boAt** using **Python**, **LangGraph**, **OpenRouter**, and **Google Sheets**.
+> **Automated end-to-end multi-channel content pipeline** built for **boAt** using **Python**, **LangGraph**, **OpenRouter**, and **Google Sheets**.
 
-It ingests real product SKUs, enriches them into a grounded creative brief, generates multi-channel assets (Instagram caption + visual concept/image prompt, promotional email, and 3 paid ad hooks), audits copy through a **hybrid deterministic + LLM guardrail loop**, and stages everything in Google Sheets for **Human-in-the-Loop (HITL)** approval.
+BrandFlow AI ingests real product SKUs from Google Sheets, enriches them into a grounded creative brief, generates channel-formatted campaigns (Instagram caption + art-directed visual concept & image prompt, promotional email, and 3 paid ad hooks), audits every draft through a **hybrid deterministic + LLM guardrail loop**, and stages verified assets into Google Sheets for **Human-in-the-Loop (HITL)** approval.
+
+---
+
+## Submission Deliverables
+
+| Deliverable | Link | Details |
+| :--- | :--- | :--- |
+| **Walkthrough Video** | [Watch Screen Recording (Google Drive)](https://drive.google.com/file/d/1pD2XfKR-SmKcEKMIbxjrU77Tquf3ReCn/view?usp=sharing) | End-to-end architecture walkthrough + live Google Sheets trigger demo |
+| **System Design & Architecture** | [ARCHITECTURE.md](ARCHITECTURE.md) | Mermaid diagram + 6-part design (Triggers, Enrichment, Guardrails, Formatting, HITL, Scale/DLQ) |
+| **Pipeline Code** | [src/graph.py](src/graph.py) · [src/nodes.py](src/nodes.py) · [src/brand.py](src/brand.py) | Modular LangGraph `StateGraph`, OpenRouter fallback routing & hybrid guardrails |
+| **Sample Outputs (3 SKUs)** | [outputs/sample_outputs.md](outputs/sample_outputs.md) · [outputs/sample_outputs.json](outputs/sample_outputs.json) | Live generated campaigns for Airdopes 141, Nirvana Ion ANC, and Rockerz 450 Pro |
+
+---
+
+## Why This Architecture Stands Out
+
+- **Hybrid Anti-Hallucination Guardrails ([`src/brand.py`](src/brand.py)):** Combines deterministic regex spec/price verification (`₹`, hours, `mm`, `dB`, `ms`, `IPX`, Bluetooth version) + banned AI-cliché checks with an LLM Brand & Fact Critic. Failing drafts automatically loop through `revise` (up to 2 retries) before staging.
+- **Unmistakable boAt Voice ([`data/brand_voice_boat.md`](data/brand_voice_boat.md)):** Enforces boAt's high-energy, bass-first Indian youth tone while blocking generic LLM fluff (*"elevate"*, *"unleash"*, *"symphony"*, etc.).
+- **Idempotent Triggers & HITL Control Plane ([`src/sheets_client.py`](src/sheets_client.py)):** Computes a SHA-256 `idempotency_key` over SKU specs and prices so unchanged rows aren't re-run, stages drafts to `Content_Staging` as `PENDING_APPROVAL`, and logs unrecoverable errors to `Error_Log` (DLQ).
+- **Resilient Execution ([`src/nodes.py`](src/nodes.py)):** Bounded concurrent batching (`ThreadPoolExecutor`), `tenacity` exponential backoff, and automatic OpenRouter primary -> fallback model routing.
+
+---
+
+## Live Pipeline Run Summary (3 Real boAt SKUs)
+
+| SKU | Product | Stage Status | Brand Score | Revisions | Model Used |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `BOAT-NIRV-ION-ANC` | boAt Nirvana Ion ANC | `STAGED` (`PENDING_APPROVAL`) | `9/10` | `0` | `openai/gpt-4o-mini` |
+| `BOAT-AD141` | boAt Airdopes 141 | `STAGED` (`PENDING_APPROVAL`) | `9/10` | `1` *(auto-revised by critic loop)* | `openai/gpt-4o-mini` |
+| `BOAT-RCKZ-450PRO` | boAt Rockerz 450 Pro | `STAGED` (`PENDING_APPROVAL`) | `9/10` | `0` | `openai/gpt-4o-mini` |
+
+> See full generated Instagram captions, visual concepts, image prompts, emails, and ad hooks in [`outputs/sample_outputs.md`](outputs/sample_outputs.md).
 
 ---
 
@@ -11,7 +43,7 @@ It ingests real product SKUs, enriches them into a grounded creative brief, gene
 ```text
 brandflow-ai/
 ├── ARCHITECTURE.md           # Part A: Full System Design, Mermaid diagram & scaling notes
-├── README.md                 # Setup, usage & Loom walkthrough guide
+├── README.md                 # Overview, deliverables, setup & demo guide
 ├── main.py                   # CLI entrypoint (--seed-sheet, --run, --print-graph)
 ├── requirements.txt          # Pinned Python dependencies
 ├── .env.example              # Environment configuration template
@@ -26,7 +58,7 @@ brandflow-ai/
 │   ├── nodes.py              # LangGraph nodes with Tenacity retries & model fallback
 │   ├── graph.py              # Compiled StateGraph with conditional revision loop
 │   └── sheets_client.py      # Google Sheets adapter (Products, Content_Staging, Error_Log)
-├── outputs/                  # Auto-exported sample outputs (.md, .json, .csv)
+├── outputs/                  # Exported sample outputs (.md, .json, .csv)
 └── tests/
     └── test_pipeline.py      # Unit tests for guardrails, idempotency & graph routing
 ```
@@ -48,24 +80,20 @@ Copy-Item .env.example .env
 ```
 Required in `.env`:
 - `OPENROUTER_API_KEY`: Your OpenRouter API key.
-- `GOOGLE_SHEET_ID`: The ID from your Google Sheet URL (`https://docs.google.com/spreadsheets/d/<GOOGLE_SHEET_ID>/edit`).
+- `GOOGLE_SHEET_ID`: Your Google Sheet ID or full URL.
 - `GOOGLE_SERVICE_ACCOUNT_FILE`: Path to your Google Cloud Service Account JSON (default: `service_account.json`).
 
 ### 3. Google Sheets Setup (2 Minutes)
 1. Create a blank Google Sheet.
-2. In Google Cloud Console, enable **Google Sheets API** & **Google Drive API**, create a Service Account key JSON, and save it as `service_account.json` in the repo root (git-ignored).
-3. **Share** the Google Sheet (Editor access) with the `client_email` inside `service_account.json`.
-4. Seed the 3 tabs (`Products`, `Content_Staging`, `Error_Log`) and sample boAt SKUs automatically:
+2. In Google Cloud Console, enable **Google Sheets API** & **Google Drive API**, create a Service Account JSON key, and save it as `service_account.json` in the repo root (git-ignored).
+3. **Share** the Google Sheet (**Editor** access) with the `client_email` inside `service_account.json`.
+4. Seed the `Products`, `Content_Staging`, and `Error_Log` tabs automatically:
    ```powershell
    .venv\Scripts\python.exe main.py --seed-sheet
    ```
-   This seeds:
-   - `BOAT-AD141` (**boAt Airdopes 141**) — `READY`
-   - `BOAT-NIRV-ION-ANC` (**boAt Nirvana Ion ANC**) — `READY`
-   - `BOAT-RCKZ-450PRO` (**boAt Rockerz 450 Pro**) — `DRAFT` *(kept as DRAFT for live demo triggering!)*
 
 ### 4. Run the Pipeline
-Run against Google Sheets (reads `READY` rows, executes LangGraph, stages to `Content_Staging`, updates `Products` to `STAGED`, and saves copies in `outputs/`):
+Run end-to-end against Google Sheets:
 ```powershell
 .venv\Scripts\python.exe main.py --run --source sheets
 ```
@@ -75,7 +103,7 @@ Or run locally against `data/sample_products.csv` without Google Sheets credenti
 .venv\Scripts\python.exe main.py --run --source csv
 ```
 
-Print the live LangGraph Mermaid diagram:
+Print the compiled LangGraph Mermaid diagram:
 ```powershell
 .venv\Scripts\python.exe main.py --print-graph
 ```
@@ -84,12 +112,3 @@ Print the live LangGraph Mermaid diagram:
 ```powershell
 .venv\Scripts\pytest.exe -v
 ```
-
----
-
-## Live Demo Flow (for 5-Min Walkthrough)
-1. Show [ARCHITECTURE.md](ARCHITECTURE.md) and explain the 6 components + hybrid guardrail loop.
-2. Open the Google Sheet showing `Products` (`2 STAGED/READY`, `Rockerz 450 Pro` as `DRAFT`).
-3. Flip `BOAT-RCKZ-450PRO` status from `DRAFT` to `READY`.
-4. Run `.venv\Scripts\python.exe main.py --run --source sheets` in the terminal.
-5. Watch `Rockerz 450 Pro` get enriched, generated, audited, staged into `Content_Staging` with `PENDING_APPROVAL`, and marked `STAGED` in `Products`.
