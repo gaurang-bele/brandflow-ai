@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+import re
 
 from langchain_openai import ChatOpenAI
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -38,6 +39,14 @@ class Settings(BaseSettings):
     google_service_account_file: str = Field(
         default="service_account.json", alias="GOOGLE_SERVICE_ACCOUNT_FILE"
     )
+
+    @field_validator("google_sheet_id", mode="before")
+    @classmethod
+    def _extract_sheet_id_from_url(cls, value: str) -> str:
+        """Accept either a bare Sheet ID or a full Google Sheets URL."""
+        raw = str(value or "").strip()
+        match = re.search(r"/spreadsheets/d/([a-zA-Z0-9-_]+)", raw)
+        return match.group(1) if match else raw
 
     # Pipeline tuning
     max_revisions: int = Field(default=2, alias="MAX_REVISIONS")

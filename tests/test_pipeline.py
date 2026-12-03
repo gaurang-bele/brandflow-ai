@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.brand import run_deterministic_guardrails
+from src.config import Settings
 from src.graph import build_pipeline_graph
 from src.models import (
     AdHook,
@@ -20,6 +21,7 @@ from src.sheets_client import (
     build_staging_record,
     compute_idempotency_key,
     export_local_artifacts,
+    load_seed_products,
 )
 
 
@@ -103,6 +105,23 @@ def _valid_content() -> ChannelContent:
             ),
         ],
     )
+
+
+def test_seed_products_csv_columns_aligned() -> None:
+    rows = load_seed_products()
+    assert len(rows) == 3
+    for row in rows:
+        assert row["status"] in {"READY", "DRAFT"}
+        assert row["product_url"].startswith("https://")
+        assert int(row["selling_price_inr"]) > 0
+        assert None not in row
+
+
+def test_settings_extracts_sheet_id_from_full_url() -> None:
+    cfg = Settings(
+        google_sheet_id="https://docs.google.com/spreadsheets/d/1sFy3fpjTJ7Tlt_FZLdGjgd_HTp73ZWocX73zxrShz34/edit?gid=0#gid=0"
+    )
+    assert cfg.google_sheet_id == "1sFy3fpjTJ7Tlt_FZLdGjgd_HTp73ZWocX73zxrShz34"
 
 
 def test_idempotency_key_changes_with_specs() -> None:
